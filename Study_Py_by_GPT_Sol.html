@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Google Colab으로 실습하는 30일 한국어 파이썬 입문 과정">
+  <title>하루 20분 파이썬</title>
+  <style>
+@charset "utf-8";
+:root {
+  color-scheme: light;
+  --paper: #f4f5f0;
+  --ink: #18231f;
+  --muted: #54635a;
+  --line: #dce3d8;
+  --accent: #d7f873;
+  --green: #275a3d;
+  --night: #162822;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #3b8e62; outline-offset: 4px; }
+.skip { position: fixed; top: .5rem; left: 1rem; transform: translateY(-200%); background: white; padding: .5rem 1rem; z-index: 5; }
+.skip:focus { transform: none; }
+.top { background: #fbfcf8; border-bottom: 1px solid var(--line); }
+.top-inner, .layout { width: min(1320px, calc(100% - 96px)); margin-inline: auto; }
+.top-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand, .top-actions, .colab { display: inline-flex; align-items: center; }
+.brand { gap: 11px; color: #16261f; font-size: 1.1rem; font-weight: 850; letter-spacing: -.065em; white-space: nowrap; }
+.brand-accent { color: #3d7350; }
+.logo { width: 34px; height: 34px; background: var(--accent); border: 1px solid #bcda69; border-radius: 8px; display: grid; place-content: center; position: relative; }
+.logo i { width: 13px; height: 10px; background: #20362b; border-radius: 4px 4px 2px 4px; transform: translateX(-2px); position: relative; }
+.logo i + i { transform: translateX(2px) rotate(180deg); margin-top: -1px; }
+.logo i::after { content: ""; width: 2px; height: 2px; border-radius: 50%; background: var(--accent); position: absolute; top: 2px; left: 3px; }
+.top-actions { gap: 22px; }
+.top-meta { color: var(--muted); font-size: .875rem; }
+.colab { border: 1px solid #cdd8cc; font-weight: 750; font-size: .875rem; border-radius: 8px; gap: 9px; padding: .42rem .75rem; white-space: nowrap; }
+.colab:hover { background: #edf3e7; }
+.colab-icon { width: 19px; height: 11px; position: relative; }
+.colab-icon::before, .colab-icon::after { content: ""; position: absolute; width: 7px; height: 7px; border: 2px solid #d38614; border-radius: 50%; }
+.colab-icon::after { left: 7px; border-color: #b15e0c; }
+.layout { display: grid; grid-template-columns: 265px minmax(0, 1fr); gap: 30px; align-items: start; padding-block: 31px 55px; }
+.rail { position: sticky; top: 22px; background: #fcfdf9; border: 1px solid var(--line); border-radius: 15px; max-height: calc(100vh - 44px); display: flex; flex-direction: column; overflow: hidden; }
+.rail-top { padding: 18px 20px 15px; border-bottom: 1px solid var(--line); }
+.rail-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rail-label h2 { font-size: 1.08rem; margin: 0; letter-spacing: -.055em; }
+.rail-label span { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+progress { appearance: none; width: 100%; height: 6px; display: block; border: 0; border-radius: 8px; background: #e4eae0; overflow: hidden; margin-top: 10px; }
+progress::-webkit-progress-bar { background: #e4eae0; }
+progress::-webkit-progress-value { background: #5b8c45; }
+progress::-moz-progress-bar { background: #5b8c45; }
+#course { overflow: auto; scrollbar-width: thin; scrollbar-color: #bbcabc transparent; padding: 8px 10px 14px; }
+#course-toggle { display: none; }
+.module + .module { margin-top: 14px; }
+.module h3 { color: #466253; margin: 9px 10px 7px; font-size: .875rem; letter-spacing: -.035em; }
+.course-link { display: grid; grid-template-columns: 27px minmax(0, 1fr) 14px; align-items: baseline; gap: 6px; border-radius: 7px; padding: 7px 9px; font-size: .875rem; letter-spacing: -.035em; line-height: 1.45; }
+.course-link:hover { background: #eef3e8; }
+.course-link[aria-current="page"] { background: #e3f5b5; color: #203922; font-weight: 800; }
+.day-num, .module-index { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; letter-spacing: 0; }
+.day-num { color: #5c6d5d; }
+.module-index { margin-right: 6px; }
+.check { font-weight: 800; color: #28603b; }
+.hero { min-height: 264px; border-radius: 17px; background: var(--night); color: #fff; padding: 35px 40px 34px; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(175px, 1fr); gap: 26px; align-items: center; overflow: hidden; position: relative; isolation: isolate; }
+.hero::after { content: ""; position: absolute; z-index: -1; width: 48%; inset: 0 0 0 auto; background-image: radial-gradient(#819d7f 1px, transparent 1px); background-size: 16px 16px; opacity: .34; mask-image: linear-gradient(90deg, transparent, black 35%); }
+.lesson-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; color: #cfdbce; font-size: .875rem; margin-bottom: 16px; }
+.day-tag { background: var(--accent); color: #20321c; font-family: ui-monospace, Consolas, monospace; font-weight: 800; letter-spacing: .035em; border-radius: 5px; padding: 2px 8px; }
+.hero h1 { font-size: clamp(2rem, 3.2vw, 3.55rem); line-height: 1.17; letter-spacing: -.082em; word-break: keep-all; margin: 0 0 18px; }
+.hero p { max-width: 38em; color: #dbe5d8; margin: 0; font-size: 1.04rem; word-break: keep-all; }
+.hero p strong { color: #ecf8d6; margin-right: 7px; white-space: nowrap; }
+.terminal-art { color: #e7f2df; font-family: ui-monospace, Consolas, monospace; transform: rotate(-5deg); width: 95%; max-width: 260px; justify-self: center; border: 1px solid #667f64; background: #1b3027; border-radius: 12px; box-shadow: 12px 12px 0 -2px #263e32, 12px 12px 0 -1px #4c6855; }
+.art-top { border-bottom: 1px solid #496554; height: 35px; padding-inline: 13px; display: flex; align-items: center; gap: 5px; }
+.art-top i { width: 6px; height: 6px; border-radius: 50%; background: #81a086; }
+.art-top i:first-child { background: var(--accent); }
+.art-code { display: block; padding: 20px 16px 22px; font-size: clamp(.75rem, 1.33vw, 1.02rem); white-space: nowrap; line-height: 1.85; }
+.art-code b { color: var(--accent); font-weight: 650; }
+.art-code em { color: #a1d7b4; font-style: normal; }
+.cursor { display: inline-block; background: var(--accent); width: 8px; height: .9em; vertical-align: -.08em; }
+.pace { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); border-radius: 11px; overflow: hidden; margin: 16px 0 22px; }
+.pace div { background: #fbfcf8; padding: 11px 16px; display: flex; gap: 8px; align-items: baseline; color: var(--muted); font-size: .875rem; }
+.pace strong { font-size: .94rem; color: var(--ink); white-space: nowrap; }
+.panel { background: #fcfdf9; border: 1px solid var(--line); border-radius: 13px; padding: 23px 26px; margin-block: 15px; }
+.panel h2 { font-size: 1.28rem; line-height: 1.35; letter-spacing: -.065em; margin: 0 0 14px; }
+.panel p { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
+.concepts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+.concept { background: #eff3ea; border: 1px solid #e3eadf; border-radius: 9px; padding: 14px 16px; }
+.concept h3 { margin: 0 0 5px; color: #2d553d; font-size: 1rem; letter-spacing: -.035em; }
+.concept p { font-size: .97rem; color: #32433a; }
+.inline { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
+.practice-note { color: var(--muted); margin-bottom: 13px !important; }
+.code-box { overflow: hidden; background: #172923; color: #f3f7f0; border-radius: 10px; border: 1px solid #22382e; }
+.code-head { min-height: 44px; padding: 6px 13px 6px 16px; border-bottom: 1px solid #374d42; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #d9e8d7; font-size: .875rem; }
+.copy { font-size: .875rem; color: inherit; border: 1px solid #5a7665; background: #263e31; border-radius: 6px; padding: 3px 10px; }
+.copy:hover { background: #365542; }
+pre { tab-size: 4; overflow: auto; margin: 0; padding: 14px 16px; line-height: 1.65; font-size: .92rem; font-family: "Cascadia Code", Consolas, "Malgun Gothic", monospace; }
+pre code { font: inherit; }
+.code-box .kw { color: #d6ef93; }
+.code-box .str { color: #b6ddb9; }
+.code-box .num { color: #efc697; }
+.code-box .fn { color: #8cdbd5; }
+.output { border: 1px solid #e2e9df; border-radius: 8px; margin-top: 10px; background: #f0f4ed; }
+.output h3 { font-size: .875rem; color: #455d4f; margin: 0; padding: 8px 15px; border-bottom: 1px solid #e0e8dd; }
+.output pre { padding-block: 10px; }
+.exercise-list { padding-left: 1.45rem; margin: 0; }
+.exercise-list > li { padding: 6px 0 8px 5px; }
+.exercise-list > li::marker { color: #376249; font-weight: 800; }
+.answers { margin-top: 18px; border: 1px solid #d9e6d4; background: #f0f5e9; border-radius: 9px; }
+.answers summary { padding: 12px 15px; cursor: pointer; color: #22472f; font-weight: 750; }
+.answers summary:hover { background: #e8f1e0; border-radius: inherit; }
+.answer-content { padding: 0 15px 15px; }
+.answer-content section + section { margin-top: 20px; padding-top: 15px; border-top: 1px solid #d7e3d2; }
+.answer-content h3 { font-size: 1rem; margin: 0 0 5px; }
+.answer-content p { margin-bottom: 9px; color: #395345; }
+.controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 26px 0; }
+.controls a, .controls button { padding: 8px 13px; font-size: .875rem; font-weight: 760; border-radius: 8px; border: 1px solid #cfdbce; background: #fbfdf8; color: #243b2b; }
+.controls a:hover { background: #e9f1e3; }
+.controls .next { grid-column: 3; justify-self: end; }
+.controls .prev { grid-column: 1; justify-self: start; }
+.controls #complete { grid-area: 1 / 2; background: var(--accent); border-color: #bdd963; }
+.controls #complete:hover { background: #caed64; }
+.controls #complete[aria-pressed="true"] { background: #e2eedb; border-color: #c2d6b9; }
+.footer { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; color: var(--muted); font-size: .875rem; }
+.noscript { max-width: 75ch; margin: 1rem auto; }
+@media (max-width: 1050px) {
+  .top-inner, .layout { width: calc(100% - 48px); }
+  .layout { grid-template-columns: 230px minmax(0,1fr); gap: 20px; }
+  .hero { padding-inline: 28px; gap: 16px; }
+}
+@media (max-width: 780px) {
+  .top-inner, .layout { width: calc(100% - 32px); }
+  .layout { display: block; padding-top: 16px; }
+  .rail { position: static; max-height: none; margin-bottom: 15px; }
+  .rail-top { padding: 11px 14px; border-bottom: 0; }
+  #course-toggle { display: block; width: 100%; text-align: left; color: var(--green); border: 0; background: none; padding: 9px 0 0; font-size: .875rem; font-weight: 750; }
+  #course:not(.expanded) { display: none; }
+  #course { max-height: 330px; border-top: 1px solid var(--line); }
+  .hero { grid-template-columns: minmax(0,1fr) minmax(145px,.65fr); min-height: 215px; }
+  .art-code { font-size: .8rem; }
+}
+@media (max-width: 510px) {
+  .top-inner { height: 61px; }
+  .top-meta, .terminal-art { display: none; }
+  .hero { display: block; min-height: 0; padding: 23px 20px; }
+  .hero::after { width: 100%; opacity: .18; }
+  .hero h1 { margin-bottom: 11px; }
+  .hero p { font-size: .98rem; }
+  .pace { grid-template-columns: repeat(2, 1fr); }
+  .pace div { padding: 8px 11px; }
+  .panel { padding: 17px 15px; }
+  .concepts { grid-template-columns: 1fr; }
+  .controls { gap: 5px; }
+  .controls a, .controls button { padding-inline: 8px; }
+}
+</style>
+  
+  
+</head>
+<body>
+  <a class="skip" href="#lesson">강의 본문으로</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#day-1"><span class="logo" aria-hidden="true"><i></i><i></i></span><span>하루 20분<span class="brand-accent"> 파이썬</span></span></a>
+      <div class="top-actions">
+        <span class="top-meta">한국어 · 30일 입문 과정</span>
+        <a class="colab" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer"><span class="colab-icon" aria-hidden="true"></span>Colab 열기</a>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="rail">
+      <div class="rail-top">
+        <div class="rail-label"><h2 id="course-title">커리큘럼</h2><span id="progress-text">0 / 30일 완료</span></div>
+        <progress id="progress" value="0" max="30" aria-label="완료한 회차"></progress>
+        <button id="course-toggle" type="button" aria-expanded="false" aria-controls="course">회차 목록 보기</button>
+      </div>
+      <nav id="course" aria-labelledby="course-title"></nav>
+    </aside>
+    <main id="lesson" tabindex="-1">
+      <article id="article"></article>
+      <footer class="footer"><span>하루 20분 파이썬</span><span>Google Colab 실습 과정</span></footer>
+    </main>
+  </div>
+  <noscript><p class="noscript">강의를 보려면 브라우저에서 JavaScript를 켜야 한다.</p></noscript>
+<script>
+const lessons = [
+  {
+    "title": "print로 첫 출력",
+    "goal": "두 줄짜리 취재 메모를 화면에 출력한다.",
+    "concepts": [
+      [
+        "출력 함수",
+        "print()는 괄호 안의 값을 화면에 표시한다. 여러 번 호출하면 호출마다 새 줄에 출력한다."
+      ],
+      [
+        "문자열",
+        "따옴표로 감싸면 파이썬은 그 내용을 글자로 읽는다."
+      ]
+    ],
+    "code": "print(\"오늘의 취재\")\nprint(\"오전 10시 인터뷰\")",
+    "output": "오늘의 취재\n오전 10시 인터뷰",
+    "exercises": [
+      {
+        "prompt": "서울이라고 한 줄 출력한다.",
+        "code": "print(\"서울\")",
+        "explanation": "문자열을 print()에 전달한다.",
+        "output": "서울"
+      },
+      {
+        "prompt": "오전, 오후를 서로 다른 줄에 출력한다.",
+        "code": "print(\"오전\")\nprint(\"오후\")",
+        "explanation": "print()를 두 번 호출한다.",
+        "output": "오전\n오후"
+      }
+    ]
+  },
+  {
+    "title": "변수에 값 저장하기",
+    "goal": "취재 장소를 변수에 저장하고, 일정 변경을 반영한다.",
+    "concepts": [
+      [
+        "변수",
+        "city = \"서울\"처럼 이름에 값을 붙인다. print(city)처럼 이름을 따옴표 없이 쓰면 저장한 값이 나온다."
+      ],
+      [
+        "다시 대입하기",
+        "같은 변수에 새 값을 대입하면 이후에는 새 값을 읽는다."
+      ]
+    ],
+    "code": "city = \"서울\"\nprint(city)\ncity = \"부천\"\nprint(city)",
+    "output": "서울\n부천",
+    "exercises": [
+      {
+        "prompt": "reporter에 \"김기자\"를 저장하고 출력한다.",
+        "code": "reporter = \"김기자\"\nprint(reporter)",
+        "explanation": "따옴표는 변수에 담는 값에만 붙인다.",
+        "output": "김기자"
+      },
+      {
+        "prompt": "count에 2를 저장하고, 3으로 바꾼 뒤 출력한다.",
+        "code": "count = 2\ncount = 3\nprint(count)",
+        "explanation": "두 번째 대입 이후 count에는 3이 들어 있다.",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "title": "자료형 구분하기",
+    "goal": "정수, 실수, 문자열, 불리언을 구분한다.",
+    "concepts": [
+      [
+        "자료형",
+        "int는 정수, float는 소수점이 있는 수, str은 문자열, bool은 참(True) 또는 거짓(False)이다."
+      ],
+      [
+        "type()",
+        "type(값)은 해당 값의 자료형을 알려준다. 12와 \"12\"는 화면에 비슷하게 보이지만 자료형은 다르다."
+      ]
+    ],
+    "code": "print(type(12))\nprint(type(2.5))\nprint(type(\"12\"))\nprint(type(True))",
+    "output": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
+    "exercises": [
+      {
+        "prompt": "0과 \"0\"의 자료형을 차례대로 출력한다.",
+        "code": "print(type(0))\nprint(type(\"0\"))",
+        "explanation": "따옴표 안의 숫자는 str이다.",
+        "output": "<class 'int'>\n<class 'str'>"
+      },
+      {
+        "prompt": "False와 3.0의 자료형을 출력한다.",
+        "code": "print(type(False))\nprint(type(3.0))",
+        "explanation": "3.0은 소수부가 0이어도 float이다.",
+        "output": "<class 'bool'>\n<class 'float'>"
+      }
+    ]
+  },
+  {
+    "title": "자료형 바꾸기",
+    "goal": "문자열로 받은 수치를 계산에 쓸 수 있게 변환한다.",
+    "concepts": [
+      [
+        "수로 변환",
+        "int(\"12\")는 정수 12를, float(\"2.5\")는 실수 2.5를 만든다. 소수점이 적힌 문자열은 float()로 읽는다."
+      ],
+      [
+        "글자로 변환",
+        "str(12)는 문자열 \"12\"를 만든다. 문자열끼리 +를 쓰면 연결된다."
+      ]
+    ],
+    "code": "raw = \"24\"\ncount = int(raw)\nprint(count + 6)\nprint(str(count) + \"명\")",
+    "output": "30\n24명",
+    "exercises": [
+      {
+        "prompt": "\"15\"를 정수로 바꾸어 5를 더한다.",
+        "code": "print(int(\"15\") + 5)",
+        "explanation": "정수끼리 더하면 20이다.",
+        "output": "20"
+      },
+      {
+        "prompt": "\"3.5\"를 실수로 바꾸어 2배를 계산한다.",
+        "code": "print(float(\"3.5\") * 2)",
+        "explanation": "float()로 바꿔 곱하면 7.0이다.",
+        "output": "7.0"
+      }
+    ]
+  },
+  {
+    "title": "사칙연산과 괄호",
+    "goal": "비용 합계와 1인당 비용을 계산한다.",
+    "concepts": [
+      [
+        "사칙연산",
+        "+, -, *, /는 각각 덧셈, 뺄셈, 곱셈, 나눗셈이다. /의 결과는 float이다."
+      ],
+      [
+        "계산 순서",
+        "곱셈과 나눗셈을 먼저 계산한다. 덧셈을 먼저 하려면 괄호로 묶는다."
+      ]
+    ],
+    "code": "meal = 9000\ncoffee = 3000\ntotal = (meal + coffee) * 2\nprint(total)\nprint(total / 2)",
+    "output": "24000\n12000.0",
+    "exercises": [
+      {
+        "prompt": "4000원짜리 음료 3잔에 배달비 2000원을 더한 금액을 구한다.",
+        "code": "print(4000 * 3 + 2000)",
+        "explanation": "음료값을 먼저 곱한 뒤 더하면 14000이다.",
+        "output": "14000"
+      },
+      {
+        "prompt": "12000원과 6000원을 합쳐 3명이 나눌 때 1인당 금액을 구한다.",
+        "code": "print((12000 + 6000) / 3)",
+        "explanation": "괄호로 합계를 먼저 계산하면 6000.0이다.",
+        "output": "6000.0"
+      }
+    ]
+  },
+  {
+    "title": "몫과 나머지",
+    "goal": "기사 26건을 묶음으로 나누고 남는 건수를 확인한다.",
+    "concepts": [
+      [
+        "몫",
+        "음이 아닌 정수에서 //는 완전히 채울 수 있는 묶음의 개수를 구한다."
+      ],
+      [
+        "나머지",
+        "%는 묶음을 만들고 남는 수를 구한다. 짝수는 2로 나눈 나머지가 0이다."
+      ]
+    ],
+    "code": "count = 26\nprint(count // 5)\nprint(count % 5)",
+    "output": "5\n1",
+    "exercises": [
+      {
+        "prompt": "37건을 6건씩 묶을 때 묶음 수와 남는 건수를 출력한다.",
+        "code": "print(37 // 6)\nprint(37 % 6)",
+        "explanation": "6건짜리 묶음이 6개 생기고 1건이 남는다.",
+        "output": "6\n1"
+      },
+      {
+        "prompt": "19를 2로 나눈 나머지를 확인한다.",
+        "code": "print(19 % 2)",
+        "explanation": "나머지가 1이므로 홀수다.",
+        "output": "1"
+      }
+    ]
+  },
+  {
+    "title": "문자열에서 일부 꺼내기",
+    "goal": "날짜 문자열에서 연도와 월을 꺼낸다.",
+    "concepts": [
+      [
+        "인덱스",
+        "문자열의 첫 글자 위치는 0이다. -1은 마지막 글자를 가리킨다."
+      ],
+      [
+        "슬라이스",
+        "text[시작:끝]은 시작 위치의 글자부터 끝 위치 바로 앞까지 꺼낸다."
+      ]
+    ],
+    "code": "date = \"2026-12-01\"\nprint(date[:4])\nprint(date[5:7])",
+    "output": "2026\n12",
+    "exercises": [
+      {
+        "prompt": "\"2026-12-01\"에서 일에 해당하는 \"01\"을 꺼낸다.",
+        "code": "date = \"2026-12-01\"\nprint(date[8:])",
+        "explanation": "8번 위치부터 마지막까지 가져온다.",
+        "output": "01"
+      },
+      {
+        "prompt": "\"기사작성\"에서 마지막 글자 \"성\"을 꺼낸다.",
+        "code": "word = \"기사작성\"\nprint(word[-1])",
+        "explanation": "-1은 끝에서 첫 번째 위치다.",
+        "output": "성"
+      }
+    ]
+  },
+  {
+    "title": "문자열 다듬기",
+    "goal": "복사한 제목의 불필요한 공백과 구분 기호를 정리한다.",
+    "concepts": [
+      [
+        "공백 제거",
+        "strip()은 문자열 앞뒤의 공백을 지운 새 문자열을 돌려준다. 글자 사이의 공백은 남는다."
+      ],
+      [
+        "글자 바꾸기",
+        "replace(\"기존\", \"새 값\")는 일치하는 부분을 모두 바꾼 새 문자열을 돌려준다."
+      ]
+    ],
+    "code": "title = \"  지역_인구_변화  \"\nprint(title.strip().replace(\"_\", \" \"))",
+    "output": "지역 인구 변화",
+    "exercises": [
+      {
+        "prompt": "문자열 \"  인터뷰  \"에서 앞뒤 공백을 없앤다.",
+        "code": "print(\"  인터뷰  \".strip())",
+        "explanation": "strip()이 새로 만든 문자열을 출력한다.",
+        "output": "인터뷰"
+      },
+      {
+        "prompt": "\"서울/부천/인천\"의 /를 쉼표와 공백으로 바꾼다.",
+        "code": "print(\"서울/부천/인천\".replace(\"/\", \", \"))",
+        "explanation": "replace()는 두 군데의 /에 모두 적용된다.",
+        "output": "서울, 부천, 인천"
+      }
+    ]
+  },
+  {
+    "title": "f문자열로 문장 만들기",
+    "goal": "지역과 인구를 한 줄짜리 문장에 넣는다.",
+    "concepts": [
+      [
+        "f문자열",
+        "따옴표 앞에 f를 붙이고, 중괄호 안에 변수나 계산식을 넣는다."
+      ],
+      [
+        "숫자 표시",
+        "{값:,}는 천 단위 쉼표를 넣는다. {값:.1f}는 소수점 아래 첫째 자리까지 표시한다."
+      ]
+    ],
+    "code": "city = \"부천\"\npopulation = 780000\nprint(f\"{city} 인구: {population:,}명\")\nprint(f\"증가율: {12 / 80 * 100:.1f}%\")",
+    "output": "부천 인구: 780,000명\n증가율: 15.0%",
+    "exercises": [
+      {
+        "prompt": "name에 \"서울\"을 담아 \"지역은 서울이다.\"라고 출력한다.",
+        "code": "name = \"서울\"\nprint(f\"지역은 {name}이다.\")",
+        "explanation": "중괄호 자리에 name의 값이 들어간다.",
+        "output": "지역은 서울이다."
+      },
+      {
+        "prompt": "25000원을 3명이 나눈 값을 소수점 둘째 자리까지 표시한다.",
+        "code": "print(f\"{25000 / 3:.2f}원\")",
+        "explanation": ".2f는 8333.33처럼 소수점 아래 두 자리를 표시한다.",
+        "output": "8333.33원"
+      }
+    ]
+  },
+  {
+    "title": "리스트 만들기",
+    "goal": "여러 취재 지역을 순서대로 저장하고 일부를 꺼낸다.",
+    "concepts": [
+      [
+        "리스트",
+        "대괄호 안에 값을 쉼표로 구분한다. 리스트에도 문자열처럼 인덱스와 슬라이스를 쓸 수 있다."
+      ],
+      [
+        "항목 수",
+        "len(리스트)는 항목이 몇 개 들어 있는지 알려준다."
+      ]
+    ],
+    "code": "cities = [\"서울\", \"부천\", \"인천\"]\nprint(cities[1])\nprint(cities[:2])\nprint(len(cities))",
+    "output": "부천\n['서울', '부천']\n3",
+    "exercises": [
+      {
+        "prompt": "[12, 18, 21]의 마지막 원소를 출력한다.",
+        "code": "counts = [12, 18, 21]\nprint(counts[-1])",
+        "explanation": "-1은 마지막 원소인 21을 가리킨다.",
+        "output": "21"
+      },
+      {
+        "prompt": "[\"월\", \"화\", \"수\", \"목\"]에서 \"화\"와 \"수\"만 리스트로 꺼낸다.",
+        "code": "days = [\"월\", \"화\", \"수\", \"목\"]\nprint(days[1:3])",
+        "explanation": "1번과 2번 위치가 포함된다.",
+        "output": "['화', '수']"
+      }
+    ]
+  },
+  {
+    "title": "리스트 수정하기",
+    "goal": "취재 목록에서 장소를 추가하고 바꾼다.",
+    "concepts": [
+      [
+        "append()",
+        "리스트 뒤에 항목 하나를 추가한다. 기존 리스트에 바로 반영된다."
+      ],
+      [
+        "항목 교체와 제거",
+        "list[위치] = 새 값으로 바꾼다. remove(값)은 같은 값이 여러 개면 첫 번째 것만 지운다."
+      ]
+    ],
+    "code": "cities = [\"서울\", \"부천\"]\ncities.append(\"인천\")\ncities[0] = \"수원\"\ncities.remove(\"부천\")\nprint(cities)",
+    "output": "['수원', '인천']",
+    "exercises": [
+      {
+        "prompt": "[5, 8] 뒤에 13을 추가하고 출력한다.",
+        "code": "counts = [5, 8]\ncounts.append(13)\nprint(counts)",
+        "explanation": "append()를 호출한 다음 리스트를 출력한다.",
+        "output": "[5, 8, 13]"
+      },
+      {
+        "prompt": "[\"월\", \"화\", \"수\"]에서 \"화\"를 \"목\"으로 바꾸고 \"월\"을 지운다.",
+        "code": "days = [\"월\", \"화\", \"수\"]\ndays[1] = \"목\"\ndays.remove(\"월\")\nprint(days)",
+        "explanation": "교체는 위치로 지정하고 제거는 값으로 지정한다.",
+        "output": "['목', '수']"
+      }
+    ]
+  },
+  {
+    "title": "딕셔너리로 기록 만들기",
+    "goal": "기사 제목과 조회수를 이름표가 붙은 자료로 저장한다.",
+    "concepts": [
+      [
+        "키와 값",
+        "중괄호에 키: 값 쌍을 넣는다. 대괄호에 키를 적어 해당 값을 꺼낸다."
+      ],
+      [
+        "추가와 수정",
+        "record[\"views\"] = 200처럼 대입한다. 같은 키가 있으면 바뀌고, 새 키면 추가된다."
+      ]
+    ],
+    "code": "article = {\"title\": \"지역 인구 변화\", \"views\": 120}\narticle[\"views\"] = 200\narticle[\"section\"] = \"사회\"\nprint(article[\"title\"])\nprint(article[\"views\"], article[\"section\"])",
+    "output": "지역 인구 변화\n200 사회",
+    "exercises": [
+      {
+        "prompt": "제목이 \"공공도서관\"이고 조회수가 80인 딕셔너리를 만들어 조회수를 출력한다.",
+        "code": "article = {\"title\": \"공공도서관\", \"views\": 80}\nprint(article[\"views\"])",
+        "explanation": "조회수에 붙인 키 views로 값을 읽는다.",
+        "output": "80"
+      },
+      {
+        "prompt": "{\"city\": \"서울\"}에 \"count\" 키와 값 32를 추가한다.",
+        "code": "row = {\"city\": \"서울\"}\nrow[\"count\"] = 32\nprint(row)",
+        "explanation": "새 키를 대괄호 안에 넣어 대입한다.",
+        "output": "{'city': '서울', 'count': 32}"
+      }
+    ]
+  },
+  {
+    "title": "빠진 항목을 안전하게 읽기",
+    "goal": "기록에 키가 빠졌을 때 기본값을 사용한다.",
+    "concepts": [
+      [
+        "get()",
+        "record.get(\"키\", 기본값)은 키가 있으면 저장된 값, 없으면 기본값을 돌려준다."
+      ],
+      [
+        "키 확인",
+        " \"키\" in record는 키의 존재를 True 또는 False로 알려준다. 딕셔너리의 값을 검색하는 표현은 아니다."
+      ]
+    ],
+    "code": "report = {\"city\": \"부천\", \"count\": 0}\nprint(report.get(\"count\", -1))\nprint(report.get(\"source\", \"미확인\"))\nprint(\"source\" in report)",
+    "output": "0\n미확인\nFalse",
+    "exercises": [
+      {
+        "prompt": "{\"city\": \"서울\"}에서 \"count\"가 없으면 0을 출력한다.",
+        "code": "row = {\"city\": \"서울\"}\nprint(row.get(\"count\", 0))",
+        "explanation": "없는 키에 지정한 기본값 0이 나온다.",
+        "output": "0"
+      },
+      {
+        "prompt": "{\"city\": \"부천\"}에 \"city\" 키가 있는지 출력한다.",
+        "code": "row = {\"city\": \"부천\"}\nprint(\"city\" in row)",
+        "explanation": "city는 키이므로 True다.",
+        "output": "True"
+      }
+    ]
+  },
+  {
+    "title": "조건에 따라 실행하기",
+    "goal": "기준 이상인 수치에만 확인 문구를 붙인다.",
+    "concepts": [
+      [
+        "비교 연산",
+        ">=는 이상, >는 초과, ==는 같음이다. 비교식의 결과는 True 또는 False다."
+      ],
+      [
+        "if",
+        "if 조건: 다음 줄에 들여써서 할 일을 지정한다. 조건이 참일 때 들여쓴 줄이 실행된다."
+      ]
+    ],
+    "code": "count = 120\nif count >= 100:\n    print(\"상세 확인\")\nprint(\"집계 완료\")",
+    "output": "상세 확인\n집계 완료",
+    "exercises": [
+      {
+        "prompt": "건수가 10 이상이면 \"검토 대상\"을 출력한다. 건수 10으로 실행한다.",
+        "code": "count = 10\nif count >= 10:\n    print(\"검토 대상\")",
+        "explanation": "이상에는 경곗값 10이 포함된다.",
+        "output": "검토 대상"
+      },
+      {
+        "prompt": "status가 \"완료\"일 때 \"공개 준비\"를 출력한다.",
+        "code": "status = \"완료\"\nif status == \"완료\":\n    print(\"공개 준비\")",
+        "explanation": "값의 비교에 ==를 쓴다.",
+        "output": "공개 준비"
+      }
+    ]
+  },
+  {
+    "title": "여러 조건으로 분류하기",
+    "goal": "증가율을 세 구간으로 나누고 경곗값을 확인한다.",
+    "concepts": [
+      [
+        "elif와 else",
+        "if와 elif는 위에서부터 비교한다. 처음 참인 분기 하나만 실행하고, 참인 조건이 없으면 else를 실행한다."
+      ],
+      [
+        "조건 순서",
+        "구간이 겹치면 더 좁은 구간의 조건을 먼저 검사한다."
+      ]
+    ],
+    "code": "growth = 5\nif growth >= 5:\n    print(\"5% 이상 증가\")\nelif growth > 0:\n    print(\"5% 미만 증가\")\nelse:\n    print(\"증가 없음\")",
+    "output": "5% 이상 증가",
+    "exercises": [
+      {
+        "prompt": "위 코드에서 증가율 0을 분류한다.",
+        "code": "growth = 0\nif growth >= 5:\n    print(\"5% 이상 증가\")\nelif growth > 0:\n    print(\"5% 미만 증가\")\nelse:\n    print(\"증가 없음\")",
+        "explanation": "0은 두 조건을 모두 통과하지 못해 else에 해당한다.",
+        "output": "증가 없음"
+      },
+      {
+        "prompt": "건수가 20 이상이면 \"많음\", 1 이상 20 미만이면 \"있음\", 0이면 \"없음\"을 출력한다. 19로 확인한다.",
+        "code": "count = 19\nif count >= 20:\n    print(\"많음\")\nelif count >= 1:\n    print(\"있음\")\nelse:\n    print(\"없음\")",
+        "explanation": "20 이상부터 분리하면 다음 분기는 1~19에 해당한다.",
+        "output": "있음"
+      }
+    ]
+  },
+  {
+    "title": "리스트를 for로 순회하기",
+    "goal": "여러 취재처를 목록의 순서대로 처리한다.",
+    "concepts": [
+      [
+        "for",
+        "for 이름 in 리스트:는 항목을 하나씩 이름에 담고 들여쓴 코드를 실행한다."
+      ],
+      [
+        "반복 범위",
+        "들여쓰기 수준이 같은 줄은 반복문에 속한다. 들여쓰기를 끝내면 반복이 모두 끝난 다음에 실행된다."
+      ]
+    ],
+    "code": "cities = [\"서울\", \"부천\", \"인천\"]\nfor city in cities:\n    print(f\"{city} 취재\")\nprint(\"목록 끝\")",
+    "output": "서울 취재\n부천 취재\n인천 취재\n목록 끝",
+    "exercises": [
+      {
+        "prompt": "[12, 18, 21]의 각 값을 2배로 만들어 한 줄씩 출력한다.",
+        "code": "for count in [12, 18, 21]:\n    print(count * 2)",
+        "explanation": "반복할 때마다 count에 다음 값이 들어간다.",
+        "output": "24\n36\n42"
+      },
+      {
+        "prompt": "[\"사진\", \"본문\"] 항목을 각각 출력한 뒤 \"완료\"를 한 번만 출력한다.",
+        "code": "for item in [\"사진\", \"본문\"]:\n    print(item)\nprint(\"완료\")",
+        "explanation": "완료 출력은 반복문 밖에 둔다.",
+        "output": "사진\n본문\n완료"
+      }
+    ]
+  },
+  {
+    "title": "range와 누적 합계",
+    "goal": "1부터 5까지의 합을 반복문으로 계산한다.",
+    "concepts": [
+      [
+        "range()",
+        "range(1, 6)은 1부터 5까지 차례로 만든다. 종료 숫자 6은 포함하지 않는다."
+      ],
+      [
+        "누적",
+        "total += number는 현재 합계에 이번 값을 더해 다시 저장한다. 합계 변수는 반복 전에 0으로 시작한다."
+      ]
+    ],
+    "code": "total = 0\nfor number in range(1, 6):\n    total += number\nprint(total)",
+    "output": "15",
+    "exercises": [
+      {
+        "prompt": "range()로 3부터 5까지 각각 출력한다.",
+        "code": "for number in range(3, 6):\n    print(number)",
+        "explanation": "마지막으로 필요한 수 5보다 1 큰 6을 종료값으로 쓴다.",
+        "output": "3\n4\n5"
+      },
+      {
+        "prompt": "range()와 누적을 써서 1부터 10까지 합계를 구한다.",
+        "code": "total = 0\nfor number in range(1, 11):\n    total += number\nprint(total)",
+        "explanation": "열 번 누적한 뒤 출력하면 55다.",
+        "output": "55"
+      }
+    ]
+  },
+  {
+    "title": "반복하며 필요한 값만 모으기",
+    "goal": "조건을 만족하는 수치만 새 목록에 담는다.",
+    "concepts": [
+      [
+        "선별",
+        "for 안에 if를 쓰면 항목마다 조건을 검사한다."
+      ],
+      [
+        "결과 모으기",
+        "반복 전에 빈 리스트를 만들고 조건을 만족할 때만 append()한다."
+      ]
+    ],
+    "code": "counts = [8, 13, 4, 20]\nselected = []\nfor count in counts:\n    if count >= 10:\n        selected.append(count)\nprint(selected)",
+    "output": "[13, 20]",
+    "exercises": [
+      {
+        "prompt": "[2, 7, 8, 11]에서 짝수만 모은다.",
+        "code": "selected = []\nfor number in [2, 7, 8, 11]:\n    if number % 2 == 0:\n        selected.append(number)\nprint(selected)",
+        "explanation": "2로 나눈 나머지가 0인 2와 8이 선택된다.",
+        "output": "[2, 8]"
+      },
+      {
+        "prompt": "[\"서울\", \"\", \"부천\"]에서 빈 문자열을 제외한다.",
+        "code": "selected = []\nfor city in [\"서울\", \"\", \"부천\"]:\n    if city != \"\":\n        selected.append(city)\nprint(selected)",
+        "explanation": "!=는 두 값이 다를 때 참이다.",
+        "output": "['서울', '부천']"
+      }
+    ]
+  },
+  {
+    "title": "번호와 값을 함께 받기",
+    "goal": "취재 우선순위 목록에 1번부터 번호를 붙인다.",
+    "concepts": [
+      [
+        "enumerate()",
+        "enumerate(리스트, start=1)는 항목과 번호를 함께 준다. start를 생략하면 0번부터 시작한다."
+      ],
+      [
+        "값 두 개 받기",
+        "for number, city in ...처럼 쉼표로 구분한 이름 두 개에 번호와 항목을 각각 담는다."
+      ]
+    ],
+    "code": "cities = [\"부천\", \"인천\", \"서울\"]\nfor number, city in enumerate(cities, start=1):\n    print(f\"{number}. {city}\")",
+    "output": "1. 부천\n2. 인천\n3. 서울",
+    "exercises": [
+      {
+        "prompt": "[\"사진\", \"영상\"]에 1번부터 번호를 붙여 출력한다.",
+        "code": "for number, item in enumerate([\"사진\", \"영상\"], start=1):\n    print(f\"{number}. {item}\")",
+        "explanation": "번호와 항목을 한 문장에 넣는다.",
+        "output": "1. 사진\n2. 영상"
+      },
+      {
+        "prompt": "[\"오전\", \"오후\"]에 5번부터 번호를 붙여 출력한다.",
+        "code": "for number, item in enumerate([\"오전\", \"오후\"], start=5):\n    print(number, item)",
+        "explanation": "start=5를 주면 5와 6이 붙는다.",
+        "output": "5 오전\n6 오후"
+      }
+    ]
+  },
+  {
+    "title": "입력을 받는 함수 만들기",
+    "goal": "반복해서 쓰는 단위 변환을 함수로 묶는다.",
+    "concepts": [
+      [
+        "def와 매개변수",
+        "def 이름(매개변수): 아래에 동작을 적는다. 호출할 때 괄호에 전달한 값이 매개변수에 들어간다."
+      ],
+      [
+        "return",
+        "return은 계산한 값을 호출한 자리로 돌려준다. 돌려받은 값은 변수에 저장하거나 print()로 표시할 수 있다."
+      ]
+    ],
+    "code": "def to_minutes(hours):\n    return hours * 60\n\nprint(to_minutes(2))\nprint(to_minutes(0.5))",
+    "output": "120\n30.0",
+    "exercises": [
+      {
+        "prompt": "킬로미터를 미터로 바꾸는 to_meters()를 작성하고 2.5로 실행한다.",
+        "code": "def to_meters(km):\n    return km * 1000\n\nprint(to_meters(2.5))",
+        "explanation": "2.5km는 2500.0m다.",
+        "output": "2500.0"
+      },
+      {
+        "prompt": "숫자의 제곱을 돌려주는 square()를 만들고 6으로 실행한다.",
+        "code": "def square(number):\n    return number * number\n\nprint(square(6))",
+        "explanation": "제곱은 같은 수를 두 번 곱한 값이다.",
+        "output": "36"
+      }
+    ]
+  },
+  {
+    "title": "여러 값을 함수에 전달하기",
+    "goal": "두 시점의 수치를 받아 증가율을 계산한다.",
+    "concepts": [
+      [
+        "매개변수 여러 개",
+        "함수를 정의할 때 쉼표로 매개변수를 나눈다. 위치로 전달하면 첫 번째 값은 첫 번째 이름에 들어간다."
+      ],
+      [
+        "결과 다시 쓰기",
+        "함수의 결과를 변수에 담아 뒤에서 표시하거나 다른 연산에 쓸 수 있다."
+      ]
+    ],
+    "code": "def growth_rate(before, after):\n    return (after - before) / before * 100\n\nrate = growth_rate(80, 100)\nprint(f\"{rate:.1f}%\")",
+    "output": "25.0%",
+    "exercises": [
+      {
+        "prompt": "단가와 수량을 받아 총액을 반환하는 cost()를 만들고 2500원, 4개로 실행한다.",
+        "code": "def cost(price, count):\n    return price * count\n\nprint(cost(2500, 4))",
+        "explanation": "단가에 수량을 곱하면 10000원이다.",
+        "output": "10000"
+      },
+      {
+        "prompt": "growth_rate()를 작성하고 이전 200, 이후 180을 넣어 감소율을 음수로 표시한다.",
+        "code": "def growth_rate(before, after):\n    return (after - before) / before * 100\n\nprint(f\"{growth_rate(200, 180):.1f}%\")",
+        "explanation": "이후 수치에서 이전 수치를 빼면 분자가 음수가 된다.",
+        "output": "-10.0%"
+      }
+    ]
+  },
+  {
+    "title": "함수에서 예외적인 입력 처리하기",
+    "goal": "이전 수치가 0인 경우를 처리하는 증가율 함수를 만든다.",
+    "concepts": [
+      [
+        "조기 반환",
+        "함수 안에서 return에 도달하면 함수가 그 자리에서 끝난다."
+      ],
+      [
+        "None",
+        "None은 값이 없음을 나타낸다. 값이 None인지 확인할 때는 is None을 쓴다."
+      ]
+    ],
+    "code": "def growth_rate(before, after):\n    if before == 0:\n        return None\n    return (after - before) / before * 100\n\nfor before in [0, 80]:\n    rate = growth_rate(before, 100)\n    if rate is None:\n        print(\"증가율 계산 불가\")\n    else:\n        print(f\"{rate:.1f}%\")",
+    "output": "증가율 계산 불가\n25.0%",
+    "exercises": [
+      {
+        "prompt": "분모가 0이면 None을, 그 외에는 a / b를 반환하는 divide()를 만들어 12와 0으로 확인한다.",
+        "code": "def divide(a, b):\n    if b == 0:\n        return None\n    return a / b\n\nprint(divide(12, 0))",
+        "explanation": "나눗셈 전에 분모가 0인지 확인한다.",
+        "output": "None"
+      },
+      {
+        "prompt": "빈 문자열이면 None을, 그 외에는 문자열의 길이를 반환하는 함수를 만든다. 빈 문자열과 \"부천\"으로 확인한다.",
+        "code": "def text_size(text):\n    if text == \"\":\n        return None\n    return len(text)\n\nprint(text_size(\"\"))\nprint(text_size(\"부천\"))",
+        "explanation": "빈 문자열에는 None이, \"부천\"에는 2가 나온다.",
+        "output": "None\n2"
+      }
+    ]
+  },
+  {
+    "title": "텍스트 파일 쓰고 읽기",
+    "goal": "Colab 세션에서 UTF-8 메모 파일을 만든 뒤 다시 읽는다.",
+    "concepts": [
+      [
+        "with open()",
+        "with 블록이 끝나면 파일이 닫힌다. \"w\"는 새로 쓰기, \"r\"은 읽기다. \"w\"는 같은 이름의 기존 내용을 덮어쓴다."
+      ],
+      [
+        "인코딩과 줄바꿈",
+        "encoding=\"utf-8\"을 명시하면 한글을 같은 방식으로 쓰고 읽는다. 문자열 안의 \\n은 줄바꿈이다. Colab 세션의 파일은 런타임이 초기화되면 사라질 수 있다."
+      ]
+    ],
+    "code": "with open(\"lesson23_notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"서울\\n부천\")\n\nwith open(\"lesson23_notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read())",
+    "output": "서울\n부천",
+    "exercises": [
+      {
+        "prompt": "lesson23_title.txt에 \"취재 목록\"을 저장한 뒤 읽어 출력한다.",
+        "code": "with open(\"lesson23_title.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"취재 목록\")\nwith open(\"lesson23_title.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read())",
+        "explanation": "쓰기 블록을 끝낸 뒤 읽기 모드로 다시 연다.",
+        "output": "취재 목록"
+      },
+      {
+        "prompt": "lesson23_plan.txt에 \"인터뷰\"와 \"사진\"을 서로 다른 줄에 저장하고 읽는다.",
+        "code": "with open(\"lesson23_plan.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"인터뷰\\n사진\")\nwith open(\"lesson23_plan.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read())",
+        "explanation": "\\n을 문자열 안에 넣으면 파일에도 그 위치에서 줄이 바뀐다.",
+        "output": "인터뷰\n사진"
+      }
+    ]
+  },
+  {
+    "title": "CSV 읽기",
+    "goal": "CSV에서 지역과 건수를 행 단위로 읽는다.",
+    "concepts": [
+      [
+        "CSV와 헤더",
+        "CSV에선 보통 쉼표로 열을 구분한다. 헤더는 각 열의 이름이 담긴 첫 줄이다. 표준 라이브러리인 csv는 import csv로 불러온다."
+      ],
+      [
+        "DictReader",
+        "csv.DictReader()는 헤더를 키로 삼아 각 행을 딕셔너리로 읽는다. 숫자 열도 처음에는 문자열이므로 계산 전에 int() 등으로 바꾼다."
+      ]
+    ],
+    "code": "import csv\n\nwith open(\"lesson24_regions.csv\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"city,count\\n부천,18\\n인천,21\\n\")\n\nwith open(\"lesson24_regions.csv\", encoding=\"utf-8\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        print(row[\"city\"], int(row[\"count\"]) + 1)",
+    "output": "부천 19\n인천 22",
+    "exercises": [
+      {
+        "prompt": "\"item,qty\"를 헤더로, \"책,3\"을 데이터 행으로 하는 CSV 파일을 만든 뒤 품목만 출력한다.",
+        "code": "import csv\n\nwith open(\"lesson24_items.csv\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"item,qty\\n책,3\\n\")\nwith open(\"lesson24_items.csv\", encoding=\"utf-8\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        print(row[\"item\"])",
+        "explanation": "헤더에 쓴 item이 딕셔너리 키가 된다.",
+        "output": "책"
+      },
+      {
+        "prompt": "\"city,count\" CSV 파일에 \"부천,18\"과 \"인천,21\"을 저장하고 두 건수의 합계 39를 출력한다.",
+        "code": "import csv\n\nwith open(\"lesson24_counts.csv\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"city,count\\n부천,18\\n인천,21\\n\")\ntotal = 0\nwith open(\"lesson24_counts.csv\", encoding=\"utf-8\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        total += int(row[\"count\"])\nprint(total)",
+        "explanation": "count를 정수로 바꿔 한 행씩 누적한다.",
+        "output": "39"
+      }
+    ]
+  },
+  {
+    "title": "CSV로 결과 저장하기",
+    "goal": "분석한 지역별 수치를 열 이름이 있는 CSV로 저장한다.",
+    "concepts": [
+      [
+        "DictWriter",
+        "csv.DictWriter()에 fieldnames를 전달해 열의 이름과 순서를 정한다. writeheader()는 헤더를, writerow()는 한 행을 쓴다."
+      ],
+      [
+        "여러 행 쓰기",
+        "writerows()에 딕셔너리 리스트를 전달하면 여러 행을 쓴다. CSV를 열 때 newline=\"\"를 사용해 줄바꿈 처리를 csv에 맡긴다."
+      ]
+    ],
+    "code": "import csv\n\nrows = [{\"city\": \"부천\", \"count\": 18}, {\"city\": \"인천\", \"count\": 21}]\nwith open(\"lesson25_report.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as file:\n    writer = csv.DictWriter(file, fieldnames=[\"city\", \"count\"])\n    writer.writeheader()\n    writer.writerows(rows)\n\nwith open(\"lesson25_report.csv\", encoding=\"utf-8\") as file:\n    print(file.read(), end=\"\")",
+    "output": "city,count\n부천,18\n인천,21",
+    "exercises": [
+      {
+        "prompt": "item과 qty 열을 가진 CSV 파일에 \"책\", 3을 한 행으로 저장하고 내용을 출력한다.",
+        "code": "import csv\n\nwith open(\"lesson25_items.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as file:\n    writer = csv.DictWriter(file, fieldnames=[\"item\", \"qty\"])\n    writer.writeheader()\n    writer.writerow({\"item\": \"책\", \"qty\": 3})\nwith open(\"lesson25_items.csv\", encoding=\"utf-8\") as file:\n    print(file.read(), end=\"\")",
+        "explanation": "한 행만 저장할 때는 writerow()에 딕셔너리 하나를 전달한다.",
+        "output": "item,qty\n책,3"
+      },
+      {
+        "prompt": "city와 change 열을 가진 CSV 파일에 서울 3과 부천 -2를 저장하고 내용을 출력한다.",
+        "code": "import csv\n\nrows = [{\"city\": \"서울\", \"change\": 3}, {\"city\": \"부천\", \"change\": -2}]\nwith open(\"lesson25_changes.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as file:\n    writer = csv.DictWriter(file, fieldnames=[\"city\", \"change\"])\n    writer.writeheader()\n    writer.writerows(rows)\nwith open(\"lesson25_changes.csv\", encoding=\"utf-8\") as file:\n    print(file.read(), end=\"\")",
+        "explanation": "writerows()로 두 행을 입력 순서대로 저장한다.",
+        "output": "city,change\n서울,3\n부천,-2"
+      }
+    ]
+  },
+  {
+    "title": "합계·평균·최댓값 구하기",
+    "goal": "수치 목록의 규모와 분포를 요약한다.",
+    "concepts": [
+      [
+        "기본 집계",
+        "sum()은 합계, len()은 개수, max()와 min()은 최댓값과 최솟값을 구한다."
+      ],
+      [
+        "평균",
+        "합계를 항목 수로 나눈다. 목록이 비었으면 분모가 0이므로 평균을 계산하기 전에 개수를 확인한다."
+      ]
+    ],
+    "code": "counts = [12, 18, 24, 30]\nprint(f\"합계 {sum(counts)}\")\nprint(f\"평균 {sum(counts) / len(counts):.1f}\")\nprint(f\"최솟값 {min(counts)}, 최댓값 {max(counts)}\")",
+    "output": "합계 84\n평균 21.0\n최솟값 12, 최댓값 30",
+    "exercises": [
+      {
+        "prompt": "[5, 10, 15, 20]의 합계와 평균을 출력한다.",
+        "code": "counts = [5, 10, 15, 20]\nprint(sum(counts))\nprint(sum(counts) / len(counts))",
+        "explanation": "합계 50을 4로 나누면 12.5다.",
+        "output": "50\n12.5"
+      },
+      {
+        "prompt": "[7, 11, 19]의 최댓값과 최솟값 차이를 구한다.",
+        "code": "counts = [7, 11, 19]\nprint(max(counts) - min(counts))",
+        "explanation": "19에서 7을 빼면 범위는 12다.",
+        "output": "12"
+      }
+    ]
+  },
+  {
+    "title": "지역별로 묶어 합계 구하기",
+    "goal": "여러 행으로 나뉜 건수를 지역별로 합친다.",
+    "concepts": [
+      [
+        "그룹 집계",
+        "지역명을 딕셔너리 키로 사용한다. 같은 지역이 다시 나오면 기존 합계에 새 건수를 더한다."
+      ],
+      [
+        "초깃값",
+        "totals.get(city, 0)으로 아직 등장하지 않은 지역의 합계를 0으로 처리한다."
+      ]
+    ],
+    "code": "rows = [\n    {\"city\": \"부천\", \"count\": 8},\n    {\"city\": \"인천\", \"count\": 12},\n    {\"city\": \"부천\", \"count\": 5},\n]\ntotals = {}\nfor row in rows:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"count\"]\nprint(totals)",
+    "output": "{'부천': 13, '인천': 12}",
+    "exercises": [
+      {
+        "prompt": "서울 4, 인천 6, 서울 9를 지역별로 합산한다.",
+        "code": "rows = [\n    {\"city\": \"서울\", \"count\": 4},\n    {\"city\": \"인천\", \"count\": 6},\n    {\"city\": \"서울\", \"count\": 9},\n]\ntotals = {}\nfor row in rows:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"count\"]\nprint(totals)",
+        "explanation": "각 행의 지역명을 키로 사용한다. 서울은 13, 인천은 6이다.",
+        "output": "{'서울': 13, '인천': 6}"
+      },
+      {
+        "prompt": "[\"사회\", \"문화\", \"사회\", \"경제\", \"사회\"]에서 분야별 등장 횟수를 센다.",
+        "code": "totals = {}\nfor section in [\"사회\", \"문화\", \"사회\", \"경제\", \"사회\"]:\n    totals[section] = totals.get(section, 0) + 1\nprint(totals)",
+        "explanation": "수치 대신 한 번 등장할 때마다 1을 더한다.",
+        "output": "{'사회': 3, '문화': 1, '경제': 1}"
+      }
+    ]
+  },
+  {
+    "title": "정렬하고 상위 지역 뽑기",
+    "goal": "변화량이 큰 지역부터 정렬해 상위 두 곳을 뽑는다.",
+    "concepts": [
+      [
+        "sorted()",
+        "sorted()는 정렬된 새 리스트를 만든다. reverse=True를 주면 큰 값이 앞에 온다."
+      ],
+      [
+        "정렬 기준",
+        "key에 우선순위를 정하는 함수를 넘긴다. 딕셔너리 행에서는 비교할 열의 값을 반환하면 된다."
+      ]
+    ],
+    "code": "rows = [\n    {\"city\": \"부천\", \"change\": 12},\n    {\"city\": \"인천\", \"change\": 20},\n    {\"city\": \"서울\", \"change\": -3},\n]\n\ndef change_of(row):\n    return row[\"change\"]\n\nranked = sorted(rows, key=change_of, reverse=True)\nfor row in ranked[:2]:\n    print(row[\"city\"], row[\"change\"])",
+    "output": "인천 20\n부천 12",
+    "exercises": [
+      {
+        "prompt": "[40, 12, 25]를 작은 값부터 정렬한다.",
+        "code": "print(sorted([40, 12, 25]))",
+        "explanation": "reverse를 생략하면 작은 값부터 나온다.",
+        "output": "[12, 25, 40]"
+      },
+      {
+        "prompt": "서울 10, 부천 8, 인천 16을 건수가 많은 순서로 정렬하고 가장 큰 지역을 출력한다.",
+        "code": "rows = [{\"city\": \"서울\", \"count\": 10}, {\"city\": \"부천\", \"count\": 8}, {\"city\": \"인천\", \"count\": 16}]\n\ndef count_of(row):\n    return row[\"count\"]\n\nranked = sorted(rows, key=count_of, reverse=True)\nprint(ranked[0][\"city\"])",
+        "explanation": "count를 정렬 기준으로 삼고 첫 행에서 지역을 읽는다.",
+        "output": "인천"
+      }
+    ]
+  },
+  {
+    "title": "프로젝트 ① 지역 변화 데이터 만들기",
+    "goal": "가상 CSV에서 두 시점의 차이를 계산하고 증가한 지역을 모은다.",
+    "concepts": [
+      [
+        "한 행의 변화량",
+        "이후 값에서 이전 값을 뺀다. 양수는 증가, 0은 유지, 음수는 감소다."
+      ],
+      [
+        "실습 데이터",
+        "2024년과 2025년을 비교하는 가상 수치를 문자열에 넣었다. io.StringIO()는 이 문자열을 csv.DictReader()가 읽을 수 있는 파일처럼 다룬다."
+      ]
+    ],
+    "code": "import csv\nfrom io import StringIO\n\ndata = \"city,before,after\\n부천,80,92\\n인천,120,138\\n서울,200,195\\n\"\nincreased = []\nfor row in csv.DictReader(StringIO(data)):\n    change = int(row[\"after\"]) - int(row[\"before\"])\n    if change > 0:\n        increased.append({\"city\": row[\"city\"], \"change\": change})\nprint(increased)",
+    "output": "[{'city': '부천', 'change': 12}, {'city': '인천', 'change': 18}]",
+    "exercises": [
+      {
+        "prompt": "가상 CSV \"city,before,after\\n수원,12,9\\n안양,20,20\\n\"에서 감소한 지역명과 변화량을 출력한다.",
+        "code": "import csv\nfrom io import StringIO\n\ndata = \"city,before,after\\n수원,12,9\\n안양,20,20\\n\"\nfor row in csv.DictReader(StringIO(data)):\n    change = int(row[\"after\"]) - int(row[\"before\"])\n    if change < 0:\n        print(row[\"city\"], change)",
+        "explanation": "감소만 모을 때 조건은 change < 0이다.",
+        "output": "수원 -3"
+      },
+      {
+        "prompt": "본문 예제와 같은 CSV를 읽고 세 지역의 변화량을 모두 더한다.",
+        "code": "import csv\nfrom io import StringIO\n\ndata = \"city,before,after\\n부천,80,92\\n인천,120,138\\n서울,200,195\\n\"\ntotal = 0\nfor row in csv.DictReader(StringIO(data)):\n    total += int(row[\"after\"]) - int(row[\"before\"])\nprint(total)",
+        "explanation": "증가와 감소를 모두 포함하면 순변화량은 25다.",
+        "output": "25"
+      }
+    ]
+  },
+  {
+    "title": "프로젝트 ② 지역 변화 리포트 완성",
+    "goal": "가상 CSV에서 증가한 지역을 순위로 정리해 파일로 저장한다.",
+    "concepts": [
+      [
+        "분석과 저장",
+        "지역별 변화량 계산, 증가 지역 선별, 정렬, CSV 저장을 한 셀에 연결한다."
+      ],
+      [
+        "순위 기준",
+        "이 리포트는 증가 인원으로 정렬한다. 증가율 순위가 필요하면 이전 값이 0인 행을 먼저 처리하고 정렬 기준을 바꾼다."
+      ]
+    ],
+    "code": "import csv\nfrom io import StringIO\n\ndata = \"city,before,after\\n부천,80,92\\n인천,120,138\\n서울,200,195\\n\"\nresults = []\nfor row in csv.DictReader(StringIO(data)):\n    change = int(row[\"after\"]) - int(row[\"before\"])\n    if change > 0:\n        results.append({\"city\": row[\"city\"], \"change\": change})\n\ndef change_of(row):\n    return row[\"change\"]\n\nranked = sorted(results, key=change_of, reverse=True)\nwith open(\"lesson30_growth_report.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as file:\n    writer = csv.DictWriter(file, fieldnames=[\"city\", \"change\"])\n    writer.writeheader()\n    writer.writerows(ranked)\n\nfor rank, row in enumerate(ranked, start=1):\n    print(f\"{rank}. {row['city']} +{row['change']}명\")\nprint(\"저장 완료: lesson30_growth_report.csv\")",
+    "output": "1. 인천 +18명\n2. 부천 +12명\n저장 완료: lesson30_growth_report.csv",
+    "exercises": [
+      {
+        "prompt": "가상 CSV에 수원(100→125)을 추가한다. 증가량 상위 1곳만 출력한다.",
+        "code": "import csv\nfrom io import StringIO\n\ndata = \"city,before,after\\n부천,80,92\\n인천,120,138\\n서울,200,195\\n수원,100,125\\n\"\nresults = []\nfor row in csv.DictReader(StringIO(data)):\n    change = int(row[\"after\"]) - int(row[\"before\"])\n    if change > 0:\n        results.append({\"city\": row[\"city\"], \"change\": change})\n\ndef change_of(row):\n    return row[\"change\"]\n\nfor row in sorted(results, key=change_of, reverse=True)[:1]:\n    print(f\"{row['city']} +{row['change']}명\")",
+        "explanation": "상위 한 행만 슬라이스하면 수원 +25명이 나온다.",
+        "output": "수원 +25명"
+      },
+      {
+        "prompt": "본문과 같은 가상 CSV에서 증가율 순위를 구한다. 증가한 행 가운데 이전 값이 0인 행은 건너뛰고 소수점 첫째 자리까지 출력한다.",
+        "code": "import csv\nfrom io import StringIO\n\ndata = \"city,before,after\\n부천,80,92\\n인천,120,138\\n서울,200,195\\n\"\nresults = []\nfor row in csv.DictReader(StringIO(data)):\n    before = int(row[\"before\"])\n    after = int(row[\"after\"])\n    if before > 0 and after > before:\n        rate = (after - before) / before * 100\n        results.append({\"city\": row[\"city\"], \"rate\": rate})\n\ndef rate_of(row):\n    return row[\"rate\"]\n\nfor row in sorted(results, key=rate_of, reverse=True):\n    print(f\"{row['city']} {row['rate']:.1f}%\")",
+        "explanation": "and는 두 조건이 모두 참일 때 적용된다. 부천과 인천 모두 15.0%다. 동률이면 sorted()는 입력 순서를 유지한다.",
+        "output": "부천 15.0%\n인천 15.0%"
+      }
+    ]
+  }
+];
+
+const modules = [
+  { title: "출력·자료형·연산", first: 1, last: 6 },
+  { title: "문자열·리스트", first: 7, last: 11 },
+  { title: "딕셔너리·조건문", first: 12, last: 15 },
+  { title: "반복문·함수", first: 16, last: 22 },
+  { title: "텍스트 파일·CSV", first: 23, last: 25 },
+  { title: "데이터 분석·프로젝트", first: 26, last: 30 },
+];
+
+const storageKey = "python-20min-progress-v1";
+const article = document.querySelector("#article");
+const course = document.querySelector("#course");
+const toggle = document.querySelector("#course-toggle");
+const main = document.querySelector("#lesson");
+const daysFinished = new Set(readProgress());
+const dayNumber = day => String(day).padStart(2, "0");
+
+function readProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(saved)
+      ? saved.filter(day => Number.isInteger(day) && day >= 1 && day <= lessons.length)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+}
+
+function highlight(code) {
+  const tokens = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b(?:if|elif|else|for|in|def|return|with|as|import|from|and|is|True|False|None)\b)|(\b\d+(?:\.\d+)?\b)|(\b[a-zA-Z_]\w*(?=\())/g;
+  let last = 0;
+  let html = "";
+  for (const match of code.matchAll(tokens)) {
+    const style = ["str", "kw", "num", "fn"][match.slice(1).findIndex(Boolean)];
+    html += escapeHtml(code.slice(last, match.index));
+    html += `<span class="${style}">${escapeHtml(match[0])}</span>`;
+    last = match.index + match[0].length;
+  }
+  return html + escapeHtml(code.slice(last));
+}
+
+function snippet(entry, index) {
+  return `<div class="code-box">
+    <div class="code-head"><span>Python</span><button class="copy" type="button" data-snippet="${index}" aria-label="${index === 0 ? "예제 코드" : "문제 " + index + " 정답 코드"} 복사">코드 복사</button></div>
+    <pre tabindex="0"><code>${highlight(entry.code)}</code></pre>
+  </div>
+  <div class="output">
+    <h3>실행 결과</h3>
+    <pre tabindex="0"><code>${escapeHtml(entry.output)}</code></pre>
+  </div>`;
+}
+
+function setCourseExpanded(expanded) {
+  toggle.setAttribute("aria-expanded", String(expanded));
+  toggle.textContent = expanded ? "회차 목록 접기" : "회차 목록 보기";
+  course.classList.toggle("expanded", expanded);
+}
+
+function fillCourse() {
+  course.innerHTML = modules.map((module, index) => {
+    const links = [];
+    for (let day = module.first; day <= module.last; day += 1) {
+      links.push(`<a class="course-link" href="#day-${day}" data-day="${day}">
+        <span class="day-num">${dayNumber(day)}</span><span>${escapeHtml(lessons[day - 1].title)}</span><span class="check" aria-hidden="true"></span>
+      </a>`);
+    }
+    return `<section class="module"><h3><span class="module-index">${dayNumber(index + 1)}</span>${module.title}</h3>${links.join("")}</section>`;
+  }).join("");
+}
+
+function refreshProgress(day) {
+  document.querySelector("#progress").value = daysFinished.size;
+  document.querySelector("#progress-text").textContent = `${daysFinished.size} / ${lessons.length}일 완료`;
+  for (const link of course.querySelectorAll("a")) {
+    const value = Number(link.dataset.day);
+    const completed = daysFinished.has(value);
+    link.querySelector(".check").textContent = completed ? "✓" : "";
+    link.setAttribute("aria-label", `${value}일차 ${lessons[value - 1].title}${completed ? ", 완료" : ""}`);
+    if (value === day) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  const button = document.querySelector("#complete");
+  const done = daysFinished.has(day);
+  button.textContent = done ? "✓ 완료함" : "학습 완료 표시";
+  button.setAttribute("aria-pressed", String(done));
+}
+
+function revealCurrentLink() {
+  const selected = course.querySelector('[aria-current="page"]');
+  const area = course.getBoundingClientRect();
+  const link = selected.getBoundingClientRect();
+  if (link.bottom > area.bottom) course.scrollTop += link.bottom - area.bottom + 12;
+  if (link.top < area.top) course.scrollTop += link.top - area.top - 12;
+}
+
+function currentDay() {
+  const match = /^#day-(\d+)$/.exec(location.hash);
+  const day = match ? Number(match[1]) : 1;
+  return day >= 1 && day <= lessons.length ? day : 1;
+}
+
+function renderLesson(day) {
+  const lesson = lessons[day - 1];
+  const module = modules.find(item => day <= item.last);
+  const instructions = day === 1
+    ? "Colab 오른쪽 상단의 로그인 상태를 확인하고 새 노트를 만든다. 아래 코드를 코드 셀에 붙여넣고 Shift + Enter로 실행한다."
+    : "아래 코드를 Colab의 코드 셀에 붙여넣고 Shift + Enter로 실행한다.";
+  const previous = day > 1 ? `<a class="prev" href="#day-${day - 1}">이전 회차</a>` : "";
+  const next = day < lessons.length ? `<a class="next" href="#day-${day + 1}">다음 회차</a>` : "";
+  document.title = `${day}일차 · ${lesson.title} | 하루 20분 파이썬`;
+  article.innerHTML = `
+    <header class="hero">
+      <div>
+        <div class="lesson-meta"><span class="day-tag">DAY ${dayNumber(day)}</span><span>${module.title}</span><span aria-hidden="true">·</span><span>20분</span></div>
+        <h1>${escapeHtml(lesson.title)}</h1>
+        <p><strong>오늘 목표</strong> ${escapeHtml(lesson.goal)}</p>
+      </div>
+      <div class="terminal-art" aria-hidden="true">
+        <div class="art-top"><i></i><i></i><i></i></div>
+        <span class="art-code"><b>&gt;&gt;&gt;</b> day = ${day}<br><b>&gt;&gt;&gt;</b> print(day)<br><em>${day}</em><br><span class="cursor"></span></span>
+      </div>
+    </header>
+    <div class="pace" aria-label="20분 학습 순서">
+      <div><strong>2분</strong> 목표 확인</div>
+      <div><strong>4분</strong> 개념 읽기</div>
+      <div><strong>5분</strong> 예제 실행</div>
+      <div><strong>9분</strong> 문제·풀이</div>
+    </div>
+    <section class="panel">
+      <h2>핵심 개념</h2>
+      <div class="concepts">${lesson.concepts.map(([name, description]) => `<section class="concept"><h3>${escapeHtml(name)}</h3><p>${escapeHtml(description)}</p></section>`).join("")}</div>
+    </section>
+    <section class="panel">
+      <h2>Colab 예제</h2><p class="practice-note">${instructions}</p>
+      ${snippet(lesson, 0)}
+    </section>
+    <section class="panel">
+      <h2>직접 풀어보기</h2>
+      <ol class="exercise-list">${lesson.exercises.map(exercise => `<li>${escapeHtml(exercise.prompt)}</li>`).join("")}</ol>
+      <details class="answers">
+        <summary>정답과 풀이 보기</summary>
+        <div class="answer-content">${lesson.exercises.map((exercise, index) => `<section><h3>문제 ${index + 1}</h3><p>${escapeHtml(exercise.explanation)}</p>${snippet(exercise, index + 1)}</section>`).join("")}</div>
+      </details>
+    </section>
+    <nav class="controls" aria-label="회차 이동">${previous}<button id="complete" type="button" aria-pressed="false">학습 완료 표시</button>${next}</nav>
+  `;
+  refreshProgress(day);
+  revealCurrentLink();
+}
+
+async function copyCode(button, code) {
+  try {
+    await navigator.clipboard.writeText(code);
+    button.textContent = "복사 완료";
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(button.closest(".code-box").querySelector("code"));
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = "선택한 코드 복사";
+  }
+  window.setTimeout(() => { button.textContent = "코드 복사"; }, 1800);
+}
+
+toggle.addEventListener("click", () => {
+  setCourseExpanded(toggle.getAttribute("aria-expanded") !== "true");
+  revealCurrentLink();
+});
+
+document.querySelector(".skip").addEventListener("click", event => {
+  event.preventDefault();
+  main.focus();
+});
+
+course.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (link?.getAttribute("aria-current") === "page") {
+    event.preventDefault();
+    setCourseExpanded(false);
+    main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+});
+
+article.addEventListener("click", event => {
+  const day = currentDay();
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.id === "complete") {
+    if (daysFinished.has(day)) daysFinished.delete(day);
+    else daysFinished.add(day);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...daysFinished]));
+    } catch {
+      // Completion is kept in memory even if browser storage is unavailable.
+    }
+    refreshProgress(day);
+  } else if (button.classList.contains("copy")) {
+    const lesson = lessons[day - 1];
+    const snippets = [lesson, ...lesson.exercises];
+    copyCode(button, snippets[Number(button.dataset.snippet)].code);
+  }
+});
+
+let displayedDay = currentDay();
+window.addEventListener("hashchange", () => {
+  const day = currentDay();
+  if (day !== displayedDay) {
+    displayedDay = day;
+    renderLesson(day);
+  }
+  setCourseExpanded(false);
+  main.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
+
+fillCourse();
+renderLesson(displayedDay);
+</script>
+</body>
+</html>
